@@ -207,7 +207,6 @@
     const emptyEl = document.getElementById('empty-state');
     const emptyResetBtn = document.getElementById('empty-reset');
     const searchInput = document.getElementById('library-search');
-    const statusEl = document.getElementById('library-status');
 
     if (!sourceEl || !cardsRoot) return;
 
@@ -478,10 +477,6 @@
 
       if (emptyEl) {
         emptyEl.hidden = visibleTotal > 0;
-      }
-
-      if (statusEl) {
-        statusEl.textContent = `Showing ${visibleTotal} of ${totalArticles} ${totalArticles === 1 ? 'article' : 'articles'} ↓`;
       }
     }
 

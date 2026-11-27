@@ -47,11 +47,7 @@ layout: default
       </div>
     </div>
 
-    <p class="hero-status hero-stagger" id="library-status" style="--stagger: 5;" aria-live="polite">
-      Browse the field library ↓
-    </p>
-
-    <dl class="hero-stats hero-stagger" style="--stagger: 6;">
+    <dl class="hero-stats hero-stagger" style="--stagger: 5;">
       <div class="stat-item">
         <dt class="stat-label">Articles</dt>
         <dd class="stat-value" id="stat-articles" data-count-target="3">3</dd>
@@ -66,7 +62,7 @@ layout: default
       </div>
     </dl>
 
-    <ul class="cloud-pills hero-stagger" style="--stagger: 7;" aria-label="Cloud platforms">
+    <ul class="cloud-pills hero-stagger" style="--stagger: 6;" aria-label="Cloud platforms">
       {% assign clouds = page.clouds | default: nil %}
       {% if clouds %}
         {% for cloud in clouds %}
