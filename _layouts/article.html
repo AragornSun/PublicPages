@@ -1,0 +1,36 @@
+---
+layout: default
+---
+{% assign raw_words = content | strip_html | number_of_words %}
+{% assign read_minutes = raw_words | plus: 219 | divided_by: 220 %}
+{% if read_minutes < 1 %}
+  {% assign read_minutes = 1 %}
+{% endif %}
+
+<div class="article-shell" id="article-shell">
+  <article class="article-panel" id="article-panel">
+    <header class="article-meta">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="{{ '/' | relative_url }}">{{ site.title }}</a>
+        <span class="breadcrumb-sep" aria-hidden="true">/</span>
+        <span>Library</span>
+      </nav>
+      <span class="read-time-pill" id="read-time">{{ read_minutes }} min read</span>
+    </header>
+
+    <div class="article-body" id="article-body">
+      {{ content }}
+    </div>
+
+    <footer class="article-end">
+      <a class="back-to-library" href="{{ '/' | relative_url }}">← Back to the library</a>
+    </footer>
+  </article>
+
+  <aside class="toc-sidebar" id="toc-sidebar" aria-label="On this page" hidden>
+    <div class="toc-sticky">
+      <p class="toc-heading">On this page</p>
+      <nav class="toc-nav" id="toc-nav"></nav>
+    </div>
+  </aside>
+</div>

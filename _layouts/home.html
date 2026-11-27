@@ -1,0 +1,100 @@
+---
+layout: default
+---
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-inner">
+    <p class="hero-eyebrow hero-stagger" style="--stagger: 0;">
+      <span class="eyebrow-dot" aria-hidden="true"></span>
+      <span>{{ page.eyebrow | default: site.tagline }}</span>
+    </p>
+
+    <h1 class="hero-title hero-stagger" id="hero-title" style="--stagger: 1;">
+      {{ page.hero_title | default: site.title }}
+    </h1>
+
+    <p class="hero-typewriter hero-stagger" style="--stagger: 2;">
+      <span>{{ page.typewriter_prefix | default: "The home of " }}</span><span
+        class="typewriter-word"
+        id="typewriter-word"
+        data-words="{{ page.typewriter_words | default: 'design notes|troubleshooting guides|root-cause write-ups|knowledge articles|release notes|runbooks' | escape }}"
+      >design notes</span><span class="typewriter-caret" aria-hidden="true"></span>
+    </p>
+
+    <p class="hero-lead hero-stagger" style="--stagger: 3;">
+      {{ page.lead | default: site.description }}
+    </p>
+
+    <div class="hero-actions hero-stagger" style="--stagger: 4;">
+      <a class="cta-button" href="#library" id="explore-btn">
+        <span>{{ page.cta_label | default: "Explore the library →" }}</span>
+      </a>
+
+      <div class="search-box" role="search">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/>
+          <path d="m21 21-4.3-4.3"/>
+        </svg>
+        <input
+          type="search"
+          id="library-search"
+          class="search-input"
+          placeholder="{{ page.search_placeholder | default: 'Search notes, topics, clouds...' }}"
+          aria-label="Search library articles"
+          autocomplete="off"
+          spellcheck="false"
+        >
+        <kbd class="search-kbd" id="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+    </div>
+
+    <p class="hero-status hero-stagger" id="library-status" style="--stagger: 5;" aria-live="polite">
+      Browse the field library ↓
+    </p>
+
+    <dl class="hero-stats hero-stagger" style="--stagger: 6;">
+      <div class="stat-item">
+        <dt class="stat-label">Articles</dt>
+        <dd class="stat-value" id="stat-articles" data-count-target="3">3</dd>
+      </div>
+      <div class="stat-item">
+        <dt class="stat-label">Collections</dt>
+        <dd class="stat-value" id="stat-collections" data-count-target="3">3</dd>
+      </div>
+      <div class="stat-item">
+        <dt class="stat-label">Clouds</dt>
+        <dd class="stat-value" id="stat-clouds" data-count-target="{{ page.clouds.size | default: 3 }}">{{ page.clouds.size | default: 3 }}</dd>
+      </div>
+    </dl>
+
+    <ul class="cloud-pills hero-stagger" style="--stagger: 7;" aria-label="Cloud platforms">
+      {% assign clouds = page.clouds | default: nil %}
+      {% if clouds %}
+        {% for cloud in clouds %}
+        <li class="cloud-pill">{{ cloud }}</li>
+        {% endfor %}
+      {% else %}
+        <li class="cloud-pill">AWS</li>
+        <li class="cloud-pill">Azure</li>
+        <li class="cloud-pill">GCP</li>
+      {% endif %}
+    </ul>
+  </div>
+</section>
+
+<section class="library-section" id="library" aria-label="Article library">
+  <div class="library-controls" id="library-controls" hidden>
+    <div class="filter-chips" id="filter-chips" role="group" aria-label="Filter by collection"></div>
+  </div>
+
+  <div class="empty-state" id="empty-state" hidden>
+    <p class="empty-title">Nothing matches your search</p>
+    <p class="empty-desc">Try another keyword or clear the active filter.</p>
+    <button type="button" class="empty-reset" id="empty-reset">Reset filters</button>
+  </div>
+
+  <div class="library-cards" id="library-cards" hidden></div>
+
+  <div class="library-source" id="library-source">
+    {{ content }}
+  </div>
+</section>

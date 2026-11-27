@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  {% include head.html %}
+</head>
+<body class="page-{{ page.layout | default: 'default' }}">
+  {% include background.html %}
+  {% include topbar.html %}
+
+  <main id="main-content" class="site-main" tabindex="-1">
+    {{ content }}
+  </main>
+
+  {% include footer.html %}
+
+  <script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
+  {% if page.layout == 'home' %}
+  <script src="{{ '/assets/js/home.js' | relative_url }}" defer></script>
+  {% elsif page.layout == 'article' %}
+  <script src="{{ '/assets/js/article.js' | relative_url }}" defer></script>
+  {% endif %}
+</body>
+</html>

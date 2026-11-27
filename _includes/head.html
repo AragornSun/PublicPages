@@ -1,0 +1,19 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+{% assign is_home = false %}
+{% if page.layout == 'home' or page.url == '/' %}
+  {% assign is_home = true %}
+{% endif %}
+<title>{% if is_home %}{{ site.title }} · {{ site.tagline }}{% else %}{{ page.title | default: site.title }} · {{ site.title }}{% endif %}</title>
+<meta name="description" content="{{ page.description | default: site.description | escape }}">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23e9d5ff'/%3E%3Cstop offset='45%25' stop-color='%23a78bfa'/%3E%3Cstop offset='100%25' stop-color='%237c5cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpolygon fill='url(%23g)' points='50,4 57.81,33.78 85.97,21.32 67.55,46 94.85,60.24 64.07,61.22 69.96,91.45 50,68 30.04,91.45 35.93,61.22 5.15,60.24 32.45,46 14.03,21.32 42.19,33.78'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+{% if page.layout == 'home' %}
+<link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}">
+{% elsif page.layout == 'article' %}
+<link rel="stylesheet" href="{{ '/assets/css/article.css' | relative_url }}">
+{% endif %}

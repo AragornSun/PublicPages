@@ -1,0 +1,13 @@
+<svg class="star-of-elendil" width="28" height="28" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="elendil-star-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e9d5ff"/>
+      <stop offset="45%" stop-color="#a78bfa"/>
+      <stop offset="100%" stop-color="#7c5cff"/>
+    </linearGradient>
+  </defs>
+  <polygon
+    fill="url(#elendil-star-grad)"
+    points="50,4 57.81,33.78 85.97,21.32 67.55,46 94.85,60.24 64.07,61.22 69.96,91.45 50,68 30.04,91.45 35.93,61.22 5.15,60.24 32.45,46 14.03,21.32 42.19,33.78"
+  />
+</svg>

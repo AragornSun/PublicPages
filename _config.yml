@@ -1,0 +1,44 @@
+title: "Elessar"
+tagline: "Aragorn's field notes from the cloud frontier"
+description: "Design, troubleshooting and knowledge articles by Aragorn"
+footer_quote: "Not all those who wander are lost."
+footer_note: "Elessar · Design, troubleshooting and knowledge articles by Aragorn"
+
+url: "https://aragornsun.github.io"
+baseurl: "/PublicPages"
+
+theme: null
+
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+  syntax_highlighter_opts:
+    css_class: highlight
+
+plugins:
+  - jekyll-relative-links
+  - jekyll-titles-from-headings
+  - jekyll-optional-front-matter
+
+relative_links:
+  enabled: true
+  collections: true
+
+titles_from_headings:
+  enabled: true
+  strip_title: false
+  collections: true
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: "article"
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - LICENSE
