@@ -204,6 +204,7 @@
     const cardsRoot = document.getElementById('library-cards');
     const controlsEl = document.getElementById('library-controls');
     const chipsEl = document.getElementById('filter-chips');
+    const topbarNavEl = document.getElementById('topbar-nav');
     const emptyEl = document.getElementById('empty-state');
     const emptyResetBtn = document.getElementById('empty-reset');
     const searchInput = document.getElementById('library-search');
@@ -233,9 +234,10 @@
       animateCount(statClouds, cloudsTarget);
     }
 
-    // Build filter chips
+    // Build filter chips & topbar category links
     let activeSection = 'all';
     const chipButtons = [];
+    const topbarButtons = [];
 
     function createChip(id, label, count) {
       const btn = document.createElement('button');
@@ -258,12 +260,32 @@
       chipButtons.push(btn);
     }
 
+    function createTopbarBtn(id, label) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'topbar-nav-btn';
+      btn.setAttribute('data-section', id);
+      btn.setAttribute('aria-pressed', id === 'all' ? 'true' : 'false');
+      if (id === 'all') btn.classList.add('is-active');
+      btn.textContent = label;
+      topbarNavEl.appendChild(btn);
+      topbarButtons.push(btn);
+    }
+
     if (chipsEl && controlsEl) {
       createChip('all', 'All', totalArticles);
       sections.forEach((sec) => {
         createChip(sec.id, sec.shortTitle, sec.items.length);
       });
       controlsEl.hidden = false;
+    }
+
+    if (topbarNavEl) {
+      createTopbarBtn('all', 'All');
+      sections.forEach((sec) => {
+        createTopbarBtn(sec.id, sec.shortTitle);
+      });
+      topbarNavEl.hidden = false;
     }
 
     // Build sections & cards
@@ -482,7 +504,7 @@
 
     function setActiveChip(sectionId) {
       activeSection = sectionId;
-      chipButtons.forEach((btn) => {
+      chipButtons.concat(topbarButtons).forEach((btn) => {
         const isCurrent = btn.getAttribute('data-section') === sectionId;
         btn.classList.toggle('is-active', isCurrent);
         btn.setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
@@ -493,6 +515,16 @@
     chipButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
         setActiveChip(btn.getAttribute('data-section') || 'all');
+      });
+    });
+
+    topbarButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setActiveChip(btn.getAttribute('data-section') || 'all');
+        const libraryEl = document.getElementById('library');
+        if (libraryEl) {
+          libraryEl.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+        }
       });
     });
 

@@ -1,3 +1,47 @@
+/* Topbar category links (home page) */
+.topbar-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.topbar-nav[hidden] {
+  display: none;
+}
+
+.topbar-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.topbar-nav-btn {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.topbar-nav-btn:hover {
+  color: var(--text);
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+.topbar-nav-btn.is-active {
+  color: var(--text);
+  background: rgba(124, 92, 255, 0.18);
+  border-color: rgba(167, 139, 250, 0.45);
+}
+
 /* Home page: navigation-only surface */
 body.page-home {
   -webkit-user-select: none;
@@ -682,6 +726,7 @@ body.page-home textarea {
   .article-card.is-reveal,
   .article-card::after,
   .article-card::before,
+  .topbar-nav-btn,
   .cta-button,
   .card-cta {
     transition: none !important;

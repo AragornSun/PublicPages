@@ -4,5 +4,8 @@
       {% include star-logo.svg %}
       <span class="brand-name">{{ site.title }}</span>
     </a>
+    {% if page.layout == 'home' %}
+    <nav class="topbar-nav" id="topbar-nav" aria-label="Article categories" hidden></nav>
+    {% endif %}
   </div>
 </header>
