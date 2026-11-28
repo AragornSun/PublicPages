@@ -208,6 +208,11 @@
     const emptyEl = document.getElementById('empty-state');
     const emptyResetBtn = document.getElementById('empty-reset');
     const searchInput = document.getElementById('library-search');
+    const searchBox = searchInput ? searchInput.closest('.search-box') : null;
+    const searchClearBtn = document.getElementById('search-clear');
+    const searchFeedback = document.getElementById('search-feedback');
+    const searchFeedbackText = document.getElementById('search-feedback-text');
+    const searchFeedbackJump = document.getElementById('search-feedback-jump');
 
     if (!sourceEl || !cardsRoot) return;
 
@@ -500,6 +505,40 @@
       if (emptyEl) {
         emptyEl.hidden = visibleTotal > 0;
       }
+
+      if (searchBox) {
+        searchBox.classList.toggle('has-query', Boolean(rawQuery));
+      }
+      if (searchClearBtn) {
+        searchClearBtn.hidden = !rawQuery;
+      }
+
+      if (searchFeedback && searchFeedbackText) {
+        if (!rawQuery) {
+          searchFeedback.hidden = true;
+        } else {
+          const activeSecObj = activeSection === 'all' ? null : sections.find((s) => s.id === activeSection);
+          const scopeSuffix = activeSecObj ? ` in ${activeSecObj.shortTitle}` : '';
+          searchFeedbackText.textContent = '';
+
+          if (visibleTotal === 0) {
+            searchFeedback.classList.add('is-empty');
+            searchFeedbackText.textContent = `No matching articles found${scopeSuffix}`;
+          } else {
+            searchFeedback.classList.remove('is-empty');
+            const countStrong = document.createElement('strong');
+            countStrong.textContent = String(visibleTotal);
+            const noun = visibleTotal === 1 ? 'article' : 'articles';
+            searchFeedbackText.appendChild(countStrong);
+            searchFeedbackText.appendChild(document.createTextNode(` ${noun} found${scopeSuffix}`));
+          }
+
+          if (searchFeedbackJump) {
+            searchFeedbackJump.hidden = visibleTotal === 0;
+          }
+          searchFeedback.hidden = false;
+        }
+      }
     }
 
     function setActiveChip(sectionId) {
@@ -553,6 +592,14 @@
             libraryEl.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
           }
         }
+      });
+    }
+
+    if (searchClearBtn && searchInput) {
+      searchClearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        applyFilter(true);
+        searchInput.focus();
       });
     }
 
