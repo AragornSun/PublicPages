@@ -44,6 +44,7 @@ layout: default
           spellcheck="false"
         >
         <kbd class="search-kbd" id="search-kbd" aria-hidden="true">/</kbd>
+        <span class="search-count" id="search-count" aria-live="polite" hidden></span>
         <button type="button" class="search-clear" id="search-clear" aria-label="Clear search" hidden>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M18 6 6 18"/>
@@ -51,12 +52,6 @@ layout: default
           </svg>
         </button>
       </div>
-    </div>
-
-    <div class="search-feedback" id="search-feedback" aria-live="polite" hidden>
-      <span class="search-feedback-dot" aria-hidden="true"></span>
-      <span class="search-feedback-text" id="search-feedback-text"></span>
-      <a class="search-feedback-jump" id="search-feedback-jump" href="#library">Jump to results ↓</a>
     </div>
 
     <dl class="hero-stats hero-stagger" style="--stagger: 5;">

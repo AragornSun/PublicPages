@@ -209,10 +209,8 @@
     const emptyResetBtn = document.getElementById('empty-reset');
     const searchInput = document.getElementById('library-search');
     const searchBox = searchInput ? searchInput.closest('.search-box') : null;
+    const searchCount = document.getElementById('search-count');
     const searchClearBtn = document.getElementById('search-clear');
-    const searchFeedback = document.getElementById('search-feedback');
-    const searchFeedbackText = document.getElementById('search-feedback-text');
-    const searchFeedbackJump = document.getElementById('search-feedback-jump');
 
     if (!sourceEl || !cardsRoot) return;
 
@@ -513,30 +511,16 @@
         searchClearBtn.hidden = !rawQuery;
       }
 
-      if (searchFeedback && searchFeedbackText) {
+      if (searchCount) {
         if (!rawQuery) {
-          searchFeedback.hidden = true;
+          searchCount.hidden = true;
+          searchCount.textContent = '';
         } else {
-          const activeSecObj = activeSection === 'all' ? null : sections.find((s) => s.id === activeSection);
-          const scopeSuffix = activeSecObj ? ` in ${activeSecObj.shortTitle}` : '';
-          searchFeedbackText.textContent = '';
-
-          if (visibleTotal === 0) {
-            searchFeedback.classList.add('is-empty');
-            searchFeedbackText.textContent = `No matching articles found${scopeSuffix}`;
-          } else {
-            searchFeedback.classList.remove('is-empty');
-            const countStrong = document.createElement('strong');
-            countStrong.textContent = String(visibleTotal);
-            const noun = visibleTotal === 1 ? 'article' : 'articles';
-            searchFeedbackText.appendChild(countStrong);
-            searchFeedbackText.appendChild(document.createTextNode(` ${noun} found${scopeSuffix}`));
-          }
-
-          if (searchFeedbackJump) {
-            searchFeedbackJump.hidden = visibleTotal === 0;
-          }
-          searchFeedback.hidden = false;
+          const noun = visibleTotal === 1 ? 'article' : 'articles';
+          searchCount.classList.toggle('is-empty', visibleTotal === 0);
+          searchCount.textContent = `${visibleTotal} found`;
+          searchCount.setAttribute('aria-label', `${visibleTotal} ${noun} found`);
+          searchCount.hidden = false;
         }
       }
     }
