@@ -106,8 +106,8 @@
   line-height: 1.12;
   letter-spacing: -0.035em;
   border-bottom: 1px solid var(--border);
-  background: linear-gradient(120deg, #e9d5ff 0%, #a78bfa 28%, #22d3ee 60%, #fde68a 86%, #e9d5ff 100%);
-  background-size: 240% auto;
+  background: linear-gradient(90deg, #e9d5ff 0%, #a78bfa 25%, #22d3ee 52%, #f5b544 74%, #fde68a 88%, #e9d5ff 100%);
+  background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -115,8 +115,8 @@
 }
 
 @keyframes h1-shimmer {
-  0% { background-position: 0% center; }
-  100% { background-position: 240% center; }
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
 }
 
 .article-body h2,
