@@ -192,15 +192,6 @@ body {
   100% { transform: translate3d(-8%, -9%, 0) scale(1.06); }
 }
 
-.dot-grid {
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(circle, rgba(232, 237, 247, 0.16) 1px, transparent 1px);
-  background-size: 28px 28px;
-  -webkit-mask-image: radial-gradient(ellipse 85% 68% at 50% 0%, rgba(0, 0, 0, 0.95) 0%, transparent 100%);
-  mask-image: radial-gradient(ellipse 85% 68% at 50% 0%, rgba(0, 0, 0, 0.95) 0%, transparent 100%);
-}
-
 .constellation-canvas {
   position: absolute;
   inset: 0;
