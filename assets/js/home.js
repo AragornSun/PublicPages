@@ -517,9 +517,21 @@
           searchCount.textContent = '';
         } else {
           const noun = visibleTotal === 1 ? 'article' : 'articles';
-          searchCount.classList.toggle('is-empty', visibleTotal === 0);
-          searchCount.textContent = `${visibleTotal} found`;
-          searchCount.setAttribute('aria-label', `${visibleTotal} ${noun} found`);
+          const isEmpty = visibleTotal === 0;
+          searchCount.classList.toggle('is-empty', isEmpty);
+          if (isEmpty) {
+            searchCount.removeAttribute('href');
+            searchCount.setAttribute('tabindex', '-1');
+            searchCount.removeAttribute('title');
+            searchCount.textContent = '0 found';
+            searchCount.setAttribute('aria-label', '0 articles found');
+          } else {
+            searchCount.setAttribute('href', '#library');
+            searchCount.removeAttribute('tabindex');
+            searchCount.setAttribute('title', 'Jump to matching articles');
+            searchCount.textContent = `${visibleTotal} found ↓`;
+            searchCount.setAttribute('aria-label', `${visibleTotal} ${noun} found, jump to results`);
+          }
           searchCount.hidden = false;
         }
       }
@@ -575,6 +587,20 @@
           if (libraryEl) {
             libraryEl.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
           }
+        }
+      });
+    }
+
+    if (searchCount) {
+      searchCount.addEventListener('click', (event) => {
+        if (searchCount.classList.contains('is-empty')) {
+          event.preventDefault();
+          return;
+        }
+        const libraryEl = document.getElementById('library');
+        if (libraryEl) {
+          event.preventDefault();
+          libraryEl.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
         }
       });
     }
